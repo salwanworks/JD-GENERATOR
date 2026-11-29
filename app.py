@@ -11,11 +11,14 @@ from langchain_groq import ChatGroq
 load_dotenv()
 
 # Get Groq API key
-api_key = os.getenv("GROQ_API_KEY")
+
+api_key = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY")
 
 if not api_key:
-    st.error("Groq API key not found. Check your .env file.")
+    st.error("Groq API key not found.")
     st.stop()
+
+
 
 # Initialize Groq LLM
 llm = ChatGroq(
